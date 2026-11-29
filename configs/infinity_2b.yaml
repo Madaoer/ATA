@@ -1,0 +1,32 @@
+# Settings that stay the same in every ATA experiment.
+# Paths are relative to the repository root (scripts/download_weights.sh puts the files there).
+
+weights:
+  infinity: weights/infinity_2b_reg.pth   # Infinity-2B transformer
+  vae: weights/infinity_vae_d32reg.pth    # BSQ VAE, 32 bits per token
+  t5: weights/flan-t5-xl                  # FLAN-T5-XL text encoder (Hugging Face folder)
+
+resolution: 1M   # 1024 x 1024 images, 13 scales (1x1 ... 64x64)
+
+# Training: Infinity stays frozen; only the Delta-Mod network learns.
+# These values are Infinity's official fine-tuning recipe on one GPU.
+train:
+  lr: 2.34375e-5          # Infinity's base lr 6e-3 x batch size 1 / 256
+  betas: [0.9, 0.97]
+  weight_decay: 0.005
+  grad_clip: 5.0
+  bsc_layers: 13          # bitwise self-correction: flip input bits on the first 13 scales ...
+  bsc_strength: 0.3       # ... with a random flip rate between 0 and 0.3
+  text_drop_rate: 0.1     # Infinity replaces the text with its null text at this rate (classifier-free guidance)
+  drop_path_rate: 0.1     # Infinity's stochastic depth
+
+delta_net:
+  d_model: 1024
+  n_heads: 8
+
+# Sampling: Infinity's recommended settings.
+sample:
+  cfg: 4.0
+  tau: 0.5
+  top_k: 900
+  top_p: 0.97

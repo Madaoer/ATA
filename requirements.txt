@@ -1,0 +1,14 @@
+torch==2.5.1
+torchvision==0.20.1
+timm==0.9.6
+transformers==4.56.1
+sentencepiece
+einops
+imageio
+numpy
+pillow
+pytz
+pyyaml
+safetensors
+tqdm
+huggingface_hub
